@@ -1,60 +1,14 @@
----
-# Jekyll front matter: this file is processed as Liquid.
-layout: null
----
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ site.title | default: "Recording Engineer" }}</title>
-  <style>
-    /* Keep the design intentionally small and neutral. */
-    :root { font-family: system-ui, sans-serif; color: #151515; background: #fff; }
-    * { box-sizing: border-box; }
-    body { max-width: 1200px; margin: 0 auto; padding: 2rem 1rem 4rem; }
-    header { margin-bottom: 2rem; }
-    h1 { margin: 0 0 .35rem; font-size: clamp(2rem, 5vw, 4rem); }
-    header p { margin: 0; color: #666; }
-    /* Four columns on larger screens; collapse for smaller screens. */
-    .projects { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem 1rem; }
-    .project { min-width: 0; }
-    .cover { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: #eee; }
-    h2 { margin: .65rem 0 .2rem; font-size: 1rem; line-height: 1.2; }
-    .credits { margin: 0; color: #666; font-size: .9rem; line-height: 1.35; }
-    .empty { color: #666; }
-    @media (max-width: 800px) { .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 420px) { .projects { grid-template-columns: 1fr; } }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport">
+    <title>Joel Allison</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header>
-    <!-- Change these defaults in _config.yml, or replace the text directly. -->
-    <h1>{{ site.title | default: "Joel Allison" }}</h1>
-    <p style="color: #f00">{{ site.description | default: "" }}</p>
-  </header>
-
-  <main class="projects">
-    <!-- Jekyll sorts collection documents newest first using the date below. -->
-    {% assign projects = site.projects | sort: "date" | reverse %}
-    {% for project in projects %}
-      <article class="project">
-        <!-- Each Markdown file supplies an image path in its front matter. -->
-        <a href="{{ project.link }}" target="_blank" rel="noopener noreferrer">
-          <img class="cover" src="{{ project.image | relative_url }}" alt="{{ project.title }} album cover" loading="lazy">
-        </a>
-        <h2>{{ project.title }}</h2>
-        <p class="artist" style="font-weight: bold;">{{ project.artist }}</p>
-        <p class="credits">{{ project.contribution }}</p>
-      </article>
-    {% else %}
-      <p class="empty">No projects found.</p>
-    {% endfor %}
-  </main>
-
-  <div class="portfolio-playlist" style="margin-top: 2em;">
-    <iframe allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="10" height="300" style="width:100%;max-width:660px;overflow:hidden;border-radius:10px;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/gb/playlist/portfolio/pl.u-qxylJolT3ZlXdKY"></iframe>
+  <div class="container">
+    <div><p>web page.</p><p>spider paper.</p><p>spider paper?</p><p>web site.</p><p>the site of the web.</p><p>double-you double-you double-you dot.</p><p>mmmm.</p></div>
   </div>
-
-  </body>
+</body>
 </html>
